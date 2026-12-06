@@ -171,3 +171,22 @@ docker restart vault-node3
 ```
 > **Важно!**
 > **Перезапускайте ноды строго по одной, а не все одновременно!**
+
+## Возврат к стандартной схеме Shamir
+### 1. Поочерёдно изменить блок seal "static" в конфиге каждой из нод
+```
+seal "static" {
+  disabled       = "true"
+  current_key_id = "unseal-v2"
+  current_key    = "file:///vault/certs/unseal-v2.key"
+}
+```
+### 2. Перезагрузить одну ноду
+```
+docker restart vault-node3
+```
+### 3. Распечатать ноду с ключом -migrate используя 3 из 5 Recovery Key
+```
+docker exec -it vault-node3 bao operator unseal -migrate
+```
+### 4. Повторить для каждой из нод
