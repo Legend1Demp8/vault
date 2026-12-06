@@ -189,4 +189,9 @@ docker restart vault-node3
 ```
 docker exec -it vault-node3 bao operator unseal -migrate
 ```
-### 4. Повторить для каждой из нод
+### 4. Повторить для второй ноды
+
+### 5. Последняя нода распечатывается стандартно без флага -migrate
+```
+docker exec -it vault-node1 bao operator unseal
+```
