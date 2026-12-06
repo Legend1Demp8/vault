@@ -87,5 +87,30 @@ Raft Applied Index       34
 > **`Sealed: false`** — хранилище расшифровано, нода активна и готова к работе.
 
 
-#### Перезапуск контейнера возвращает ноду в распечатаное состояние 
-При перезапуске любого контейнера нода будет подниматься сразу в состоянии Unsealed
+#### При перезапуске любого контейнера нода будет подниматься сразу в состоянии Unsealed 
+docker restart vault-node2
+```
+vault-node2
+```
+docker exec -it vault-node2 vault status
+```
+Key                      Value
+---                      -----
+Seal Type                static
+Recovery Seal Type       shamir
+Initialized              true
+Sealed                   false
+Total Recovery Shares    5
+Threshold                3
+Version                  2.7.3
+Commit Date              2026-11-19T20:06:41Z
+Storage Type             raft
+Cluster Name             vault-production
+Cluster ID               c44a6811-d4bd-72cd-d935-045074a00953
+HA Enabled               true
+HA Cluster               https://vault1.192.168.87.55.nip.io:8201
+HA Mode                  standby
+Active Node Address      https://vault1.192.168.87.55.nip.io:8200
+Raft Committed Index     37
+Raft Applied Index       37
+```
