@@ -163,4 +163,9 @@ seal "static" {
 }
 ```
 
-### 4. Поочерёдно перезагрузить каждую из нод
+### 5. Поочерёдно перезагрузить каждую из нод
+```
+docker restart vault-node1
+docker restart vault-node2
+docker restart vault-node3
+```
