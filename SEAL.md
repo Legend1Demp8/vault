@@ -2,7 +2,7 @@
 
 ## Первичная установка сразу с AutoUnseal
 
-### 1. Сгенерируйте ключ на хосте
+### 1. Сгенерируйте static ключ на хосте
 ```
 openssl rand -base64 32 | tr -d '\n' > ./certs/unseal-v1.key
 ```
@@ -143,8 +143,8 @@ docker exec vault-node3 bao status
 docker restart vault-node2
 docker exec vault-node2 bao status
 
-docker restart vault-node3
-docker exec vault-node3 bao status
+docker restart vault-node1
+docker exec vault-node1 bao status
 ```
 > **Важно!**
 > **Перезапускайте ноды строго по одной, а не все одновременно!** \
@@ -195,3 +195,59 @@ docker exec -it vault-node3 bao operator unseal -migrate
 ```
 docker exec -it vault-node1 bao operator unseal
 ```
+
+### 6. Удалить блок static для всех нод
+```
+seal "static" {
+  disabled       = "true"
+  current_key_id = "unseal-v2"
+  current_key    = "file:///vault/certs/unseal-v2.key"
+}
+```
+
+### 7. Контрольная перезагрузка всех нод и их распечатка
+
+## Переход со схемы Shamir на Static
+### 1. Сгенерируйте static ключ на хосте
+```
+openssl rand -base64 32 | tr -d '\n' > ./certs/unseal-v3.key
+```
+
+### 2. Добавить блок seal "static" в конфиге каждой из нод
+```
+seal "static" {
+  current_key_id = "unseal-v3"
+  current_key    = "file:///vault/certs/unseal-v3.key"
+}
+```
+
+### 3. Перезагрузить одну ноду
+```
+docker restart vault-node3
+```
+
+### 4. Распечатать ноду с ключом -migrate используя 3 из 5 Recovery Key
+```
+docker exec -it vault-node3 bao operator unseal -migrate
+```
+
+### 5. Повторить для второй ноды
+
+### 6. Последняя нода распечатывается стандартно без флага -migrate
+```
+docker exec -it vault-node1 bao operator unseal
+```
+
+### 7. Контрольная перезагрузка всех нод с проверкой AutoUnseal
+```
+docker restart vault-node3
+docker exec vault-node3 bao status
+
+docker restart vault-node2
+docker exec vault-node2 bao status
+
+docker restart vault-node1
+docker exec vault-node1 bao status
+```
+> **Важно!**
+> **Перезапускайте ноды строго по одной, а не все одновременно!** \
