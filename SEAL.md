@@ -19,7 +19,7 @@ seal "static" {
   current_key_id = "unseal-v1"
   current_key    = "file:///vault/certs/unseal-v1.key"
 }
-(Убедитесь, что файл unseal.key внутри контейнера находится по пути /vault/certs/unseal-v1.key и доступен для чтения пользователю openbao с UID 100).
+(Убедитесь, что файл unseal-v1.key внутри контейнера находится по пути /vault/certs/unseal-v1.key и доступен для чтения пользователю openbao с UID 100).
 ```
 > **Важно:** Блок seal "static" на node1, node2 и node3 всегда должен быть на 100% идентичным (за исключением короткого переходного момента во время поочерёдной перезагрузки нод при ротации)
 
