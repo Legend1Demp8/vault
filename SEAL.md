@@ -4,20 +4,20 @@
 
 ### 1. Сгенерируйте ключ на хосте
 ```
-openssl rand -base64 32
+openssl rand -base64 32 | tr -d '\n' > ./certs/unseal-v1.key
 ```
 
 ### 2. Добавьте блок seal "static" в конфиги нод
 
 #### Вариант А: Через файл (рекомендуемый)
-1. Положите сгенерированный ключ в файл рядом с сертификатами, например, в ./certs/unseal.key 
+1. Положите сгенерированный ключ в файл рядом с сертификатами, например, в ./certs/unseal-v1.key 
 > **Важно:** Файл должен быть без лишних пробелов и переносов строк. \
-> **Пример:** openssl rand -base64 32 | tr -d '\n' > ./certs/unseal.key
+> **Пример:** openssl rand -base64 32 | tr -d '\n' > ./certs/unseal-v1.key
 2. Добавьте в vault.hcl **всех трёх нод** блок seal "static":
 ```
 seal "static" {
   current_key_id = "2026-12-key-1"
-  current_key    = "file:///vault/certs/unseal.key"
+  current_key    = "file:///vault/certs/unseal-v1.key"
 }
 (Убедитесь, что файл unseal.key внутри контейнера находится по пути /vault/certs/unseal.key и доступен для чтения пользователю openbao с UID 100).
 ```
@@ -113,4 +113,9 @@ HA Mode                  standby
 Active Node Address      https://vault1.192.168.87.55.nip.io:8200
 Raft Committed Index     37
 Raft Applied Index       37
+```
+
+## Смена Static Key 
+```
+
 ```
