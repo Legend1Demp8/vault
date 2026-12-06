@@ -38,8 +38,50 @@ environment:
 ```
 
 
-### 3. Что изменится при первом запуске (bao operator init)
-При инициализации на node1 OpenBao сгенерирует Recovery Keys вместо обычных Unseal Keys.
+### 3. Результат
+#### При первой инициализации кластера на node1 OpenBao сгенерирует Recovery Keys вместо обычных Unseal Keys.
+docker exec -it vault-node1 bao operator init
+```
+Recovery Key 1: kudLq5
+Recovery Key 2: mOw6hb
+Recovery Key 3: 8GfpsR
+Recovery Key 4: /2IAKT
+Recovery Key 5: 18XEB9
+
+Initial Root Token: s.qZWXM
+
+Success! Vault is initialized
+
+Recovery key initialized with 5 key shares and a key threshold of 3. Please
+securely distribute the key shares printed above.
+```
+> [!important] Важно
+> Recovery Keys не могут расшифровать данные. Если вы потеряете сам статический ключ (current_key), прописанный в блоке seal "static", то даже при наличии всех Recovery Keys и Root Token восстановить данные из базы Raft или бэкапов будет невозможно
+
+#### После инициализации кластер автоматически распечатается, в поле указано Recovery Seal Type shamir
+docker exec -it vault-node1 vault status
+```
+Key                      Value
+---                      -----
+Seal Type                static
+Recovery Seal Type       shamir
+Initialized              true
+Sealed                   false
+Total Recovery Shares    5
+Threshold                3
+Version                  2.7.3
+Commit Date              2026-11-19T20:06:41Z
+Storage Type             raft
+Cluster Name             vault-production
+Cluster ID               c44a6811-d4bd-72cd-d935-045074a00953
+HA Enabled               true
+HA Cluster               https://vault1.192.168.87.55.nip.io:8201
+HA Mode                  active
+Active Since             2026-12-06T09:52:57.577909092Z
+Raft Committed Index     34
+Raft Applied Index       34
+```
 Кластер сразу распечатается сам (Sealed: false).
 При добавлении node2 и node3 (через retry_join или bao operator raft join) они автоматически подтянут данные, распечатаются этим же статическим ключом и вольются в кластер без ручного ввода ключей.
+#### Перезапуск контейнера возвращает ноду в распечатаное состояние 
 При перезапуске любого контейнера нода будет подниматься сразу в состоянии Unsealed
