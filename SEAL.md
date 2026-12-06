@@ -13,7 +13,7 @@ openssl rand -base64 32
 1. Положите сгенерированный ключ в файл рядом с сертификатами, например, в ./certs/unseal.key 
 > **Важно:** Файл должен быть без лишних пробелов и переносов строк. \
 > **Пример:** openssl rand -base64 32 | tr -d '\n' > ./certs/unseal.key
-2. Добавьте в vault.hcl всех трёх нод блок seal "static":
+2. Добавьте в vault.hcl **всех трёх нод** блок seal "static":
 ```
 seal "static" {
   current_key_id = "2026-12-key-1"
