@@ -19,7 +19,7 @@ seal "static" {
   current_key_id = "2026-12-key-1"
   current_key    = "file:///vault/certs/unseal-v1.key"
 }
-(Убедитесь, что файл unseal.key внутри контейнера находится по пути /vault/certs/unseal.key и доступен для чтения пользователю openbao с UID 100).
+(Убедитесь, что файл unseal.key внутри контейнера находится по пути /vault/certs/unseal-v1.key и доступен для чтения пользователю openbao с UID 100).
 ```
 
 #### Вариант Б: Через переменную окружения
