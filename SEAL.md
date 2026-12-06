@@ -60,7 +60,7 @@ securely distribute the key shares printed above.
 > Recovery Keys не могут расшифровать данные. Если вы потеряете сам статический ключ (current_key), прописанный в блоке seal "static", то даже при наличии всех Recovery Keys и Root Token восстановить данные из базы Raft или бэкапов будет невозможно
 
 #### После инициализации кластер автоматически распечатается (Все три ноды)
-docker exec -it vault-node1 vault status
+docker exec -it vault-node1 bao status
 ```
 Key                      Value
 ---                      -----
@@ -93,7 +93,7 @@ docker restart vault-node2
 ```
 vault-node2
 ```
-docker exec -it vault-node2 vault status
+docker exec -it vault-node2 bao status
 ```
 Key                      Value
 ---                      -----
