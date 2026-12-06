@@ -55,7 +55,7 @@ Success! Vault is initialized
 Recovery key initialized with 5 key shares and a key threshold of 3. Please
 securely distribute the key shares printed above.
 ```
-> [!important] Важно
+> **Важно** \
 > Recovery Keys не могут расшифровать данные. Если вы потеряете сам статический ключ (current_key), прописанный в блоке seal "static", то даже при наличии всех Recovery Keys и Root Token восстановить данные из базы Raft или бэкапов будет невозможно
 
 #### После инициализации кластер автоматически распечатается, в поле указано Recovery Seal Type shamir
