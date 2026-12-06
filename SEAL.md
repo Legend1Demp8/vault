@@ -226,7 +226,7 @@ seal "static" {
 docker restart vault-node3
 ```
 
-### 4. Распечатать ноду с ключом -migrate используя 3 из 5 Recovery Key
+### 4. Распечатать ноду с ключом -migrate используя 3 из 5 Unseal Key
 ```
 docker exec -it vault-node3 bao operator unseal -migrate
 ```
