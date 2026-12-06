@@ -7,7 +7,7 @@
 openssl rand -base64 32 | tr -d '\n' > ./certs/unseal-v1.key
 ```
 
-### 2. Добавьте блок seal "static" в конфиги нод
+### 2. Добавьте блок seal "static" в конфиге каждой из нод
 
 #### Вариант А: Через файл (рекомендуемый)
 1. Положите сгенерированный ключ в файл рядом с сертификатами, например, в ./certs/unseal-v1.key 
@@ -16,17 +16,18 @@ openssl rand -base64 32 | tr -d '\n' > ./certs/unseal-v1.key
 2. Добавьте в vault.hcl **всех трёх нод** блок seal "static":
 ```
 seal "static" {
-  current_key_id = "2026-12-key-1"
+  current_key_id = "unseal-v1"
   current_key    = "file:///vault/certs/unseal-v1.key"
 }
 (Убедитесь, что файл unseal.key внутри контейнера находится по пути /vault/certs/unseal-v1.key и доступен для чтения пользователю openbao с UID 100).
 ```
+> **Важно:** Блок seal "static" на node1, node2 и node3 всегда должен быть на 100% идентичным (за исключением короткого переходного момента во время поочерёдной перезагрузки нод при ротации)
 
 #### Вариант Б: Через переменную окружения
 1. В vault.hcl всех трёх нод пропишите:
 ```
 seal "static" {
-  current_key_id = "2026-12-key-1"
+  current_key_id = "unseal-v1"
   current_key    = "env://BAO_STATIC_UNSEAL_KEY"
 }
 ```
@@ -116,6 +117,24 @@ Raft Applied Index       37
 ```
 
 ## Смена Static Key 
+### 1. Сгенерировать новый ключ
+```
+openssl rand -base64 32 | tr -d '\n' > ./unseal-v2.key
 ```
 
+### 2. Поочерёдно изменить блок seal "static" в конфиге каждой из нод
+```
+seal "static" {
+  previous_key_id = "unseal-v1"
+  previous_key    = "file:///vault/certs/unseal-v1.key"
+
+  current_key_id  = "unseal-v2"
+  current_key     = "file:///vault/certs/unseal-v2.key"
+}
+```
+
+### 3. Поочерёдно перезагрузить каждую из нод
+```
+docker restart vault-node1
+docker exec vault-node1 bao status
 ```
