@@ -169,3 +169,5 @@ docker restart vault-node1
 docker restart vault-node2
 docker restart vault-node3
 ```
+> **Важно!**
+> **Перезапускайте ноды строго по одной, а не все одновременно!**
