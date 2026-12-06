@@ -119,7 +119,7 @@ Raft Applied Index       37
 ## Смена Static Key 
 ### 1. Сгенерировать новый ключ
 ```
-openssl rand -base64 32 | tr -d '\n' > ./unseal-v2.key
+openssl rand -base64 32 | tr -d '\n' > ./certs/unseal-v2.key
 ```
 
 ### 2. Поочерёдно изменить блок seal "static" в конфиге каждой из нод
